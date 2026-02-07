@@ -1,0 +1,625 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1c1c3c, #2b2b6d);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Floating hearts */
+#hearts-container span {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Sections */
+section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+/* Hero */
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Buttons */
+.primary-btn,
+.yes-btn,
+.no-btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-btn,
+.yes-btn {
+    background: #ff5fa2;
+    color: white;
+}
+
+.primary-btn:hover,
+.yes-btn:hover {
+    transform: scale(1.05);
+}
+
+.no-btn {
+    background: #444;
+    color: white;
+    position: relative;
+}
+
+/* Question */
+.question h2 {
+    margin-bottom: 40px;
+    font-size: 2rem;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* ============================= */
+/* MERGED MEMORY SECTION */
+/* ============================= */
+
+.memory-section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #2b1055, #3c2a7d);
+}
+
+.memory-section h2 {
+    font-size: 2.3rem;
+    margin-bottom: 40px;
+}
+
+/* Input Card */
+.memory-input-card {
+    max-width: 420px;
+    margin: 0 auto 50px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.memory-input-card textarea {
+    width: 100%;
+    height: 110px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    padding: 12px;
+    font-size: 1rem;
+    resize: none;
+    outline: none;
+}
+
+.memory-input-card button {
+    margin-top: 15px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    background: #ff5fa2;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.memory-input-card button:hover {
+    transform: scale(1.05);
+}
+
+/* Saved Memory Cards */
+.memory-cards {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.memory-card {
+    background: #ffffff;
+    color: #333;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: left;
+    animation: fadeUp 0.4s ease;
+}
+
+.memory-card span {
+    font-size: 0.8rem;
+    color: #ff5fa2;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Clear All */
+.memory-actions {
+  margin: 20px 0;
+}
+
+.memory-actions button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* FIX long text overflow inside memory cards */
+.memory-card,
+.memory-card p {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+}
+
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*week*/
+.valentine-week {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f5cadb;
+  font-family: 'Arial', sans-serif;
+}
+
+.valentine-week h2 {
+  font-size: 2.5rem;
+  color: #ff3366;
+  margin-bottom: 50px;
+  font-weight: bold;
+}
+
+/* Grid Layout */
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px; /* space between cards */
+}
+
+/* Card Flip Container */
+.card {
+  background: transparent;
+  width: 160px;
+  height: 180px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* Front & Back Styles */
+.card .front, .card .back {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  padding: 10px;
+  transition: transform 0.6s, box-shadow 0.3s;
+}
+
+/* Front Gradient */
+.card .front {
+  background: linear-gradient(135deg, #ff6699, #ff3366);
+}
+
+/* Back Gradient & Flip */
+.card .back {
+  background: linear-gradient(135deg, #ff3366, #cc0044);
+  transform: rotateY(180deg);
+}
+
+/* Flip Animation on Hover */
+.card:hover .front {
+  transform: rotateY(180deg);
+}
+.card:hover .back {
+  transform: rotateY(0deg);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* Lift effect */
+.card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .cards-grid {
+    gap: 20px;
+  }
+  .card {
+    width: 140px;
+    height: 160px;
+    font-size: 1rem;
+  }
+}
+
+/* ============================= */
+/* HIDDEN MOMENTS SECTION */
+/* ============================= */
+
+.hidden-moments {
+  min-height: 100vh;
+  padding: 80px 30px;
+  text-align: center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.hidden-moments h2 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.hidden-moments .sub {
+  opacity: 0.8;
+  margin-bottom: 50px;
+}
+
+/* Card row - SINGLE LINE */
+.card-row {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+/* Flip card base */
+.flip-card {
+  width: 260px;
+  height: 340px;
+  perspective: 1000px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card faces */
+.card-back,
+.card-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  padding: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+/* Back */
+.card-back {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+}
+
+.card-back p {
+  font-size: 1.1rem;
+}
+
+.card-back span {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Front */
+.card-front {
+  background: rgba(255,255,255,0.95);
+  color: #333;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+}
+
+.card-front img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.card-front p {
+  font-size: 0.95rem;
+}
+
+/* ============================= */
+/* GAME SECTION */
+/* ============================= */
+.game-section {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    text-align: center;
+}
+
+.game-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+}
+
+.game-card {
+    width: 90%;
+    max-width: 420px;
+    margin: auto;
+    background: rgba(255,255,255,0.18);
+    padding: 25px;
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+/* Score board */
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+/* Buttons */
+.game-card button {
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: #ff5fa2;
+    color: white;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.game-card button:hover {
+    transform: scale(1.08);
+}
+
+/* Game area */
+#gameZone {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: 18px;
+    background: rgba(0,0,0,0.25);
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+/* Falling emoji */
+.falling-emoji {
+    position: absolute;
+    top: -30px;
+    font-size: 26px;
+    cursor: pointer;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        top: 330px;
+    }
+}
+
+/* Hide */
+.hidden {
+    display: none;
+}
+
+
+/* ============================= */
+/* FINAL TIME – MERGED SECTION */
+/* ============================= */
+
+.countdown-section {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.countdown-section h2 {
+    font-size: 2.4rem;
+    margin-bottom: 30px;
+}
+
+.end-date-card {
+    display: inline-block;
+    padding: 20px 35px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    margin-bottom: 35px;
+}
+
+.countdown-box {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.time-box {
+    width: 110px;
+    padding: 18px 10px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.18);
+}
+
+.time-box span {
+    font-size: 2rem;
+    font-weight: 600;
+    display: block;
+}
+
+.today-text {
+    margin: 15px 0;
+    opacity: 0.9;
+}
+
+.quote-box {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 22px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.15);
+    font-style: italic;
+}
+
+.nostalgia-card {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+}
+
+.progress-card {
+    max-width: 520px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.25);
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff5fa2, #ffc371);
+    transition: width 1s ease;
+}
+
+
+.final-thoughts h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+
+.final-thoughts {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    text-align: center;
+}
+
+.thought-card {
+    background: rgba(255,255,255,0.15);
+    padding: 40px 30px;
+    border-radius: 22px;
+    width: 90%;
+    max-width: 480px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+.thought-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.options button {
+    padding: 12px 24px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: #ff5fa2;
+    color: white;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.options button:hover {
+    transform: scale(1.08);
+}
+
+.hidden {
+    display: none;
+}
+
+
+
+

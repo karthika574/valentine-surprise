@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>One Last Click 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div id="hearts-container"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Hey love… I have a little surprise just for you 💌”</h1>
+        <p>Before you see everything… catch my love first ❤️</p>
+        <button class="primary-btn" onclick="scrollToSection('question')">Start</button>
+    </section>
+
+    <!-- QUESTION SECTION -->
+    <section class="question" id="question">
+        <h2>Will you be my valentine?</h2>
+
+        <div class="btn-group">
+            <button class="yes-btn" onclick="sayYes()">Yes 💖</button>
+            <button class="no-btn" id="noBtn">No 😶</button>
+        </div>
+    </section>
+
+    <!-- ================= MEMORY SECTION ================= -->
+ <section class="memory-section" id="memory">
+  <h2>Leave a Memory Before You Go 💖</h2>
+
+  <!-- Input Card -->
+  <div class="memory-input-card">
+    <textarea id="memoryInput" placeholder="Type your favorite memory..."></textarea>
+    <button onclick="saveMemory()">Save Memory ❤️</button>
+  </div>
+
+  <div class="memory-actions">
+    <button id="clearAll">Clear All Memories</button>
+  </div>
+
+  <!-- Saved Memories -->
+  <div class="memory-cards" id="memoryCards"></div>
+</section>
+<!--week-->
+<section class="valentine-week">
+  <h2>7 Days of Love 💖</h2>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="front">Rose Day 🌹</div>
+      <div class="back">A rose for every moment we share 🌹</div>
+    </div>
+    <div class="card">
+      <div class="front">Propose Day 💌</div>
+      <div class="back">Can i be you half? 💌</div>
+    </div>
+    <div class="card">
+      <div class="front">Chocolate Day 🍫</div>
+      <div class="back">Sweet moments deserve sweet treats 🍫</div>
+    </div>
+   
+    <div class="card">
+      <div class="front">Promise Day 🤝</div>
+      <div class="back">I promise to always be by your side 🤝</div>
+    </div>
+    <div class="card">
+      <div class="front">Hug Day 🤗</div>
+      <div class="back">Sending a virtual hug 🤗</div>
+    </div>
+    <div class="card">
+      <div class="front">Kiss Day 😘</div>
+      <div class="back">A kiss for every heartbeat 😘</div>
+    </div>
+    <div class="card">
+      <div class="front">Valentine's Day ❤️</div>
+      <div class="back">Happy Valentine’s Day! ❤️ Forever yours!</div>
+    </div>
+  </div>
+</section>
+<!--image-->
+<!-- HIDDEN MOMENTS SECTION -->
+<section class="hidden-moments">
+  <h2>Hidden Moments ✨</h2>
+  <p class="sub">Click a card to reveal a memory</p>
+
+  <div class="card-row">
+    <!-- Card 1 -->
+    <div class="flip-card">
+      <div class="flip-inner">
+        <div class="card-back">
+          <p>“Every love story is beautiful, but ours is my favorite.” 💕”</p>
+          <span>Click to reveal</span>
+        </div>
+        <div class="card-front">
+          <img src="images/couple.jpeg" alt="">
+          <p>The first time you looked at me, something changed.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="flip-card">
+      <div class="flip-inner">
+        <div class="card-back">
+          <p>“In you, I found my forever. ♾️💖”</p>
+          <span>Click to reveal</span>
+        </div>
+        <div class="card-front">
+          <img src="images/karthik.jpeg" alt="">
+          <p>Somewhere between conversations, we became us.❤️</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="flip-card">
+      <div class="flip-inner">
+        <div class="card-back">
+          <p>“This place shaped us.❤️”</p>
+          <span>Click to reveal</span>
+        </div>
+        <div class="card-front">
+          <img src="images/us.png" alt="">
+          <p>I didn’t just fall in love—I chose you as my life.❤️</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="flip-card">
+      <div class="flip-inner">
+        <div class="card-back">
+          <p>“You are my today and all my tomorrows. ❤️✨”</p>
+          <span>Click to reveal</span>
+        </div>
+        <div class="card-front">
+          <img src="images/karthik2.jpeg" alt="">
+          <p>From now on, it’s you and me, forever.♾️❤️.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--game section-->
+    <section class="game-section" id="game">
+    <h2>Catch My Love 💖</h2>
+    <p>“Ready? My love is falling… catch it! 💘😘”</p>
+
+    <div class="game-card">
+        <!-- Score Board -->
+        <div class="score-board">
+            
+            <span>Score: <b id="score">0</b></span>
+            <span>High Score: <b id="highScore">0</b></span>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen">
+            
+            <p>Catch the emojis and score points!</p>
+            <button onclick="startGame()">▶️Start Play</button>
+        </div>
+
+        <!-- Game Zone -->
+        <div id="gameZone" class="hidden"></div>
+
+        <!-- Replay -->
+        <div id="replayScreen" class="hidden">
+            <p>Game Over 😄</p>
+            <button onclick="startGame()">Replay</button>
+        </div>
+    </div>
+</section>
+
+<!--final chapter-->
+
+<section class="countdown-section" id="finalTime">
+
+  <h2>Waiting for our special moment 💕</h2>
+
+  
+  <!-- Quote -->
+  <div class="quote-box">
+    <p id="dynamicQuote"></p>
+  </div>
+
+
+  <!-- End Date -->
+  <div class="end-date-card">
+    <p>Time is counting… my love is growing</p>
+    <h3>5 April 2026</h3>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-box">
+    <div class="time-box">
+      <span id="days">0</span>
+      <small>Days</small>
+    </div>
+    <div class="time-box">
+      <span id="hours">0</span>
+      <small>Hours</small>
+    </div>
+    <div class="time-box">
+      <span id="minutes">0</span>
+      <small>Minutes</small>
+    </div>
+    <div class="time-box">
+      <span id="seconds">0</span>
+      <small>Seconds</small>
+    </div>
+  </div>
+
+  <p class="today-text">
+    📅 Today is <b id="todayDay"></b>
+  </p>
+
+  <!-- Nostalgia -->
+  <div class="nostalgia-card">
+    <p class="nostalgia-title">The moment my heart celebrates you</p>
+    <p id="nostalgiaText"></p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-card">
+    <p class="progress-title">The moment my heart celebrates you</p>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <p class="progress-percent">
+      <span id="progressPercent">0</span>% completed
+    </p>
+  </div>
+
+</section>
+
+    <!-- FINAL MESSAGE -->
+
+
+    <section class="final-thoughts" id="finalThoughts">
+     
+
+  <div class="thought-card">
+      <h2>Once a part of us, always a part of us 💫</h2>
+        <p>Answer Me privately....</p>
+
+
+    <!-- Questions -->
+    <div id="questionBox">
+      <h2 id="questionText">When did you first realize you was falling for me?</h2>
+      <div class="options">
+        <button onclick="nextQuestion()">❤️ </button>
+        <button onclick="nextQuestion()">♾️ </button>
+      </div>
+    </div>
+
+    <!-- Final Message -->
+    <div id="finalMessage" class="hidden">
+      <h2 id="typingText"></h2>
+    </div>
+        <p>This is not the end. It’s just a pause.</p>
+ 
+
+  </div>
+</section>
+
+  
+    <script src="script.js"></script>
+</body>
+</html>
